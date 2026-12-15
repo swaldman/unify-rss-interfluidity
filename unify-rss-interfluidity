@@ -454,7 +454,7 @@ val finEconPolAllItems = immutable.Seq(
 
 val AllBlogsFeed = new MergedFeed.Default(baseName = "all-blogs", sourceUrls = allBlogs, itemLimit = 25):
   override def title(rootElems: immutable.Seq[Elem]): String = "interfluidity, all blogs"
-  override def description(rootElems: immutable.Seq[Elem]): String = "Collects posts to all blogs (including the main interfluidity.com, as well as drafts.interfluidity.com and tech.interfluiduty.com) by Steve Randy Waldman"
+  override def description(rootElems: immutable.Seq[Elem]): String = "Collects posts to all blogs (including the main interfluidity.com, as well as drafts.interfluidity.com and tech.interfluidity.com) by Steve Randy Waldman"
 
 val AllMicroblogsFeed = new MergedFeed.Default(baseName = "all-microblogs", sourceUrls = allMicroblogs, itemLimit = 25):
   override def title(rootElems: immutable.Seq[Elem]): String = "interfluidity, all microblogs"
