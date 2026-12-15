@@ -447,6 +447,11 @@ val iHeartRssMetaSources = immutable.Seq(
   MetaSource.OPML(URL("https://iheartrss.com/subscriptions.opml"))
 )
 
+val finEconPol = immutable.Seq(
+  SourceUrl("https://drafts.interfluidity.com/feed/index.rss"),
+  SourceUrl("https://www.interfluidity.com/feed/final-retired-wordpress/index.rss"),
+)
+
 val finEconPolAllItems = immutable.Seq(
   SourceUrl("https://drafts.interfluidity.com/all-item-feed/index.rss"),
   SourceUrl("https://www.interfluidity.com/feed/final-retired-wordpress-all-posts/index.rss"),
@@ -463,6 +468,10 @@ val AllMicroblogsFeed = new MergedFeed.Default(baseName = "all-microblogs", sour
 val AllBlogsAndMicroblogsFeed = new MergedFeed.Default(baseName = "all-blogs-and-microblogs", sourceUrls = allBlogsAndMicroblogs, itemLimit = 100):
   override def title(rootElems: immutable.Seq[Elem]): String = "interfluidity, all blogs and microblogs"
   override def description(rootElems: immutable.Seq[Elem]): String = "Collects posts to all blogs and microblogs by Steve Randy Waldman (interfludity), as well as posts to microblogs that syndicate by RSS."
+
+val FinEconPolFeed = new MergedFeed.Default(baseName = "finEconPol", sourceUrls = finEconPol):
+  override def title(rootElems: immutable.Seq[Elem]): String = "interfluidity, finance, economics, policy, and politics blogs"
+  override def description(rootElems: immutable.Seq[Elem]): String = "Posts by Steve Randy Waldman (interfludity) to blogs primarily devoted to finance, economics, policy, and politics."
 
 val FinEconPolAllItemsFeed = new MergedFeed.Default(baseName = "finEconPol-all-items", sourceUrls = finEconPolAllItems):
   override def title(rootElems: immutable.Seq[Elem]): String = "interfluidity, finance, economics, policy, and politics blogs, all items"
@@ -497,7 +506,7 @@ val staticGenConfig =
   StaticGenConfig(
     appPathAbs = Abs("https://www.interfluidity.com/unify-rss"),
     appStaticDir = JPath.of("/home/web/public/unify-rss-interfluidity"),
-    mergedFeeds = immutable.Set(AllBlogsFeed, AllMicroblogsFeed, AllBlogsAndMicroblogsFeed, FinEconPolAllItemsFeed, EverythingFeed, SubscribedPodcastsFeed, IHeartRSSFeed, /*DaveWinerAllFeed,*/ SomeSubscribedFeed),
+    mergedFeeds = immutable.Set(AllBlogsFeed, AllMicroblogsFeed, AllBlogsAndMicroblogsFeed, FinEconPolFeed, FinEconPolAllItemsFeed, EverythingFeed, SubscribedPodcastsFeed, IHeartRSSFeed, /*DaveWinerAllFeed,*/ SomeSubscribedFeed),
     verbose = true
   )
 
