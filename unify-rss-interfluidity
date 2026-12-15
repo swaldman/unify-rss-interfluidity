@@ -410,7 +410,7 @@ end SubscribedPodcasts
 val allBlogs = immutable.Seq(
   SourceUrl("https://drafts.interfluidity.com/feed/index.rss"),
   SourceUrl("https://tech.interfluidity.com/feed/index.rss"),
-  SourceUrl("https://www.interfluidity.com/feed"),
+  SourceUrl("https://www.interfluidity.com/feed/final-retired-wordpress/index.rss"),
   SourceUrl("https://www.sbt-ethereum.io/blog/atom.xml"),
 )
 
@@ -448,7 +448,7 @@ val iHeartRssMetaSources = immutable.Seq(
 
 val finEconPolAllItems = immutable.Seq(
   SourceUrl("https://drafts.interfluidity.com/all-item-feed/index.rss"),
-  SourceUrl("https://www.interfluidity.com/feed/all-posts/"),
+  SourceUrl("https://www.interfluidity.com/feed/final-retired-wordpress-all-posts/index.rss"),
 )
 
 val AllBlogsFeed = new MergedFeed.Default(baseName = "all-blogs", sourceUrls = allBlogs, itemLimit = 25):
